@@ -1,0 +1,28 @@
+# Default configuration for Imbalanced Model Evaluation workflow.
+
+# Dataset parameters
+dataset:
+  n_samples: 5000
+  n_classes: 3
+  n_features: 20
+  n_informative: 10
+  n_redundant: 1
+  weights: [0.1, 0.9]          # Class weights (last class weight is inferred)
+  class_sep: 2.0
+  flip_y: 0.0
+  n_clusters_per_class: 4
+  test_size: 0.25
+  random_state: 42
+
+# Pipeline parameters
+pipeline:
+  classifier: "logistic_regression"   # Options: logistic_regression, linear_svc
+  smote:
+    sampling_strategy: "auto"         # 'auto' equalizes all classes
+    k_neighbors: 5
+
+# Evaluation parameters
+evaluation:
+  alpha_values: [0.1, 0.5]           # IBA alpha parameters
+  digits: 2                           # Decimal places in report
+  target_names: null                  # Set to list of strings for class labels
